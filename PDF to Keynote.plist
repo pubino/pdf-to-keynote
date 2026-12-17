@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>WFWorkflowName</key>
+	<string>PDF to Keynote</string>
+	<key>WFWorkflowMinimumClientVersion</key>
+	<integer>1113</integer>
+	<key>WFWorkflowHasShortcutInputVariables</key>
+	<true/>
+	<key>WFWorkflowIcon</key>
+	<dict>
+		<key>WFWorkflowIconStartColor</key>
+		<integer>4292093695</integer>
+		<key>WFWorkflowIconGlyphNumber</key>
+		<integer>61440</integer>
+	</dict>
+	<key>WFWorkflowTypes</key>
+	<array>
+		<string>QuickActions</string>
+		<string>ActionExtension</string>
+	</array>
+	<key>WFQuickActionSurfaces</key>
+	<array>
+		<string>Finder</string>
+	</array>
+	<key>WFWorkflowInputContentItemClasses</key>
+	<array>
+		<string>WFPDFContentItem</string>
+	</array>
+	<key>WFWorkflowNoInputBehavior</key>
+	<dict>
+		<key>Name</key>
+		<string>WFWorkflowNoInputBehaviorAskForInput</string>
+		<key>Parameters</key>
+		<dict>
+			<key>ItemClass</key>
+			<string>WFGenericFileContentItem</string>
+		</dict>
+	</dict>
+	<key>WFWorkflowOutputContentItemClasses</key>
+	<array/>
+	<key>WFWorkflowActions</key>
+	<array>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.runapplescript</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>Input</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>ExtensionInput</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>Script</key>
+				<string>on run {input, parameters}
+	tell application "Keynote"
+		activate
+		set thisDocument to make new document with properties {document theme:theme "White", width:2048, height:1536}
+		tell thisDocument
+			set masterSlide to slide layout "Blank"
+			tell slide 1
+				set base layout to masterSlide
+			end tell
+		end tell
+	end tell
+end run</string>
+				<key>UUID</key>
+				<string>639F02A6-22B5-4C45-9E26-8F62E8594B0F</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.splitpdf</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>ExtensionInput</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>UUID</key>
+				<string>530DF55F-6CB9-487F-A8B1-5012A878558D</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.repeat.each</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>OutputUUID</key>
+						<string>530DF55F-6CB9-487F-A8B1-5012A878558D</string>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>PDF Pages</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>GroupingIdentifier</key>
+				<string>DD33F35B-9F76-4B20-AF27-6EEBF7792214</string>
+				<key>WFControlFlowMode</key>
+				<integer>0</integer>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.runapplescript</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>Input</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>VariableName</key>
+						<string>Repeat Item</string>
+						<key>Type</key>
+						<string>Variable</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>Script</key>
+				<string>on run {input, parameters}
+	tell application "Keynote"
+		activate
+		tell front document
+			set newSlide to make new slide
+			tell newSlide
+				set thisImage to make new image with properties {file:input}
+				tell thisImage
+					set height to 1536
+					set width to 2048
+					set position to {0, 0}
+				end tell
+			end tell
+		end tell
+	end tell
+end run</string>
+				<key>UUID</key>
+				<string>469DB00F-97C3-4816-84F6-7BEF73C89C2F</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.repeat.each</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFControlFlowMode</key>
+				<integer>2</integer>
+				<key>GroupingIdentifier</key>
+				<string>DD33F35B-9F76-4B20-AF27-6EEBF7792214</string>
+				<key>UUID</key>
+				<string>3764FDFE-2173-443C-B0C6-9C0E9E69CEDD</string>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>
