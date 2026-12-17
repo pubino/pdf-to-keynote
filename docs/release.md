@@ -31,7 +31,7 @@ Before release, open the signed file in Shortcuts on a test Mac. Avoid replacing
 
 ## Publish
 
-Use an authenticated GitHub CLI (tested with gh 2.107.0) with release access. Start from the clean, reviewed commit on main after CI passes. Update the version and the release notes for each release. For the first release, the commands are
+Use an authenticated GitHub CLI (tested with gh 2.107.0) with release access. Start from the clean, reviewed commit on main after CI passes. Update the version for each release. Prepare `build/notes.md` with installation instructions, limitations and the checksum from `make sign`. These commands use v1.0.0 as an example.
 
 ```sh
 git tag -a v1.0.0 -m 'PDF to Keynote 1.0.0'
@@ -43,4 +43,4 @@ cmp 'build/PDF to Keynote.shortcut' build/download/PDF.to.Keynote.shortcut
 .venv/bin/python tests/verify_mac.py build/download/PDF.to.Keynote.shortcut
 ```
 
-Prepare `build/notes.md` with installation instructions, limitations and the checksum from `make sign` before publishing. Keep the asset name stable for the README link. GitHub substitutes dots for spaces.
+Keep the asset name stable for the README link. GitHub substitutes dots for spaces.
