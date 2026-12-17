@@ -1,0 +1,12 @@
+.DS_Store
+.env*
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+node_modules/
+*.db
+*.sqlite*
+build/
+*.shortcut
